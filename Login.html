@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | Barangay Likbah</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#eef5f9;display:flex;justify-content:center;align-items:center;height:100vh}
+.box{background:#fff;padding:35px;border-radius:12px;width:360px;box-shadow:0 0 20px #0002}
+h2{text-align:center;color:#1a5276;margin-bottom:20px}
+select,input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:6px}
+button{width:100%;padding:12px;background:#1a5276;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:16px}
+.error{color:red;text-align:center;margin-top:10px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>Login</h2>
+  <select id="role">
+    <option value="user">User Account</option>
+    <option value="admin">Admin</option>
+  </select>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <div class="error" id="error"></div>
+</div>
+
+<script>
+function login(){
+  var role = document.getElementById("role").value;
+  var user = document.getElementById("username").value;
+  var pass = document.getElementById("password").value;
+
+  if(role === "user" && user === "user" && pass === "user123"){
+    localStorage.setItem("role", "user");
+    localStorage.setItem("username", user);
+    window.location.href = "mainform.html";
+  }
+  else if(role === "admin" && user === "admin" && pass === "admin123"){
+    localStorage.setItem("role", "admin");
+    localStorage.setItem("username", user);
+    window.location.href = "mainform.html";
+  }
+  else{
+    document.getElementById("error").innerText = "Mali ang username o password!";
+  }
+}
+</script>
+</body>
+</html>

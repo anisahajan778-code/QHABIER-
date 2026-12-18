@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Senior Citizens</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+header{background:#1a5276;color:#fff;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.container{padding:30px;max-width:900px;margin:auto}
+.card{background:#fff;padding:25px;border-radius:10px;box-shadow:0 2px 10px #0002}
+input{width:100%;padding:11px;margin:8px 0;border:1px solid #ccc;border-radius:6px}
+button{padding:10px 18px;background:#1a5276;color:#fff;border:none;border-radius:6px;cursor:pointer}
+.logout{background:#c0392b}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{border:1px solid #ddd;padding:10px}
+th{background:#eaf2f8}
+</style>
+</head>
+<body>
+<header>
+  <h2>Senior Citizens</h2>
+  <button class="logout" onclick="location.href='Logout.html'">Logout</button>
+</header>
+<div class="container">
+  <div class="card">
+    <h3>Add Senior Citizen</h3>
+    <input type="text" id="sname" placeholder="Full Name">
+    <input type="text" id="age" placeholder="Age">
+    <button onclick="addS()">Save</button>
+    <table>
+      <tr><th>Name</th><th>Age</th></tr>
+      <tbody id="list"></tbody>
+    </table>
+  </div>
+</div>
+<script>
+function getS(){return JSON.parse(localStorage.getItem("seniors"))||[]}
+function save(d){localStorage.setItem("seniors",JSON.stringify(d))}
+function addS(){
+  let n=document.getElementById("sname").value;
+  let a=document.getElementById("age").value;
+  if(!n||!a)return alert("Fill all!");
+  let d=getS(); d.push({name:n,age:a}); save(d); load();
+}
+function load(){
+  let d=getS(); let t="";
+  d.forEach(r=>t+=`<tr><td>${r.name}</td><td>${r.age}</td></tr>`);
+  document.getElementById("list").innerHTML=t;
+}
+load();
+</script>
+</body>
+</html>
